@@ -1,0 +1,17 @@
+# Binaries
+bin/
+tmp/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test output
+*.test
+*.out
+
+# Workspace & Env
+go.work
+.env
+
+PROMPT*
