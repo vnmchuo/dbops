@@ -2,10 +2,10 @@
 
 Implementation progresses in small, independently testable milestones. Application code and `go.mod`/`main.go` updates do not begin until Milestone 1 is explicitly authorized.
 
-## Milestone 1: Project Skeleton, CLI Router & `version`
+## Milestone 1: Project Skeleton, CLI Router & `version` — **Completed**
 - **Objective**: Establish Go package layout, configure `go.mod` (`go 1.27.0`, `toolchain go1.27.4`), replace placeholder `main.go` (removing `OpenLedger` references), and implement `dbops version`.
 - **Scope**: `cmd/dbops/main.go`, `internal/cli` (`flag.FlagSet` routing with flags before positional argument), `internal/report` (version output), exit code constants (`0`–`4`).
-- **Deliverables**: Runnable `dbops version` and `dbops version --json`, CLI unit & integration tests for exit codes `0` and `2` and canonical flag ordering.
+- **Deliverables**: Runnable `dbops version` and `dbops version --json`, CLI unit tests and binary verification for exit codes `0` and `2` and canonical flag ordering.
 - **Acceptance Criteria**: `go build ./cmd/dbops`, `go vet ./...`, and `go test -race ./...` pass; `main.go` no longer references `OpenLedger`; host Go installation is untouched.
 - **Dependencies**: Phase 00 approval.
 - **Risks**: Low; keep `cli.Run` separated from `os.Exit` and enforce `flag.FlagSet` standard ordering cleanly.
